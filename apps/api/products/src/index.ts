@@ -4,7 +4,7 @@ import { connectDB } from './db/connect';
 import { app } from './app';
 
 const start = async () => {
-  // const {JWT_KEY: jwtToken = "SECRET", MONGO_URI = "http://127.0.0.1:38153"} = process.env || {}
+  // const {JWT_KEY: jwtToken = "SECRET", MONGO_URI = "http://127.0.0.1:38077"} = process.env || {}
   // if (!jwtToken) {
   //   throw new Error('JWT_KEY must be defined');
   // }

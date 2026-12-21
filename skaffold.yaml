@@ -1,0 +1,92 @@
+
+apiVersion: skaffold/v4beta3
+kind: Config
+
+metadata:
+  name: shopping-repo
+
+build:
+  tagPolicy:
+      envTemplate:
+        template: "latest"
+  local:
+    push: false
+    useDockerCLI: true
+    concurrency: 1
+
+  artifacts:
+    # Auth API
+    - image: ravi11sharma/auth
+      context: .
+      docker:
+        dockerfile: apps/api/auth/Dockerfile
+
+      hooks:
+        after:
+          - command:
+              - sh
+              - -c
+              - |
+                set -eux
+
+                echo "Loading auth image: $SKAFFOLD_IMAGE"
+                minikube image load "$SKAFFOLD_IMAGE"
+
+                echo "Cleaning old auth images..."
+
+                minikube image ls |
+                  grep 'docker.io/ravi11sharma/auth:' |
+                  while IFS= read -r image; do
+                    normalized="${image#docker.io/}"
+
+                    if [ "$normalized" = "$SKAFFOLD_IMAGE" ]; then
+                      echo "Keeping current image: $image"
+                    fi
+                  done
+
+                echo "Auth image cleanup completed"
+            os:
+              - linux
+
+    # Web application
+    - image: ravi11sharma/web
+      context: .
+      docker:
+        dockerfile: apps/web/Dockerfile
+
+      hooks:
+        after:
+          - command:
+              - sh
+              - -c
+              - |
+                set -eux
+
+                echo "Loading web image: $SKAFFOLD_IMAGE"
+                minikube image load "$SKAFFOLD_IMAGE"
+
+                echo "Cleaning old web images..."
+
+                minikube image ls |
+                  grep 'docker.io/ravi11sharma/web:' |
+                  while IFS= read -r image; do
+                    normalized="${image#docker.io/}"
+
+                    if [ "$normalized" = "$SKAFFOLD_IMAGE" ]; then
+                      echo "Keeping current image: $image"
+                    # else
+                    #   echo "Removing old image: $image"
+                    #   minikube image rm "$image" || true
+                    fi
+                  done
+
+                echo "Web image cleanup completed"
+            os:
+              - linux
+
+manifests:
+  rawYaml:
+    - k8s/*.yaml
+
+deploy:
+  kubectl: {}
