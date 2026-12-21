@@ -1,0 +1,143 @@
+
+[
+  {
+    "id": "21",
+    "name": "Gaming Laptop",
+    "image": "https://placehold.co/400x300?text=Gaming+Laptop",
+    "price": 74999,
+    "quantity": 10
+  },
+  {
+    "id": "22",
+    "name": "4K Smart Monitor",
+    "image": "https://placehold.co/400x300?text=4K+Monitor",
+    "price": 18999,
+    "quantity": 15
+  },
+  {
+    "id": "23",
+    "name": "Wireless Charging Pad",
+    "image": "https://placehold.co/400x300?text=Charging+Pad",
+    "price": 1299,
+    "quantity": 35
+  },
+  {
+    "id": "24",
+    "name": "Noise Cancelling Earphones",
+    "image": "https://placehold.co/400x300?text=Earphones",
+    "price": 3499,
+    "quantity": 20
+  },
+  {
+    "id": "25",
+    "name": "Digital Camera",
+    "image": "https://placehold.co/400x300?text=Digital+Camera",
+    "price": 42999,
+    "quantity": 8
+  },
+  {
+    "id": "26",
+    "name": "Action Camera",
+    "image": "https://placehold.co/400x300?text=Action+Camera",
+    "price": 15999,
+    "quantity": 12
+  },
+  {
+    "id": "27",
+    "name": "Gaming Controller",
+    "image": "https://placehold.co/400x300?text=Gaming+Controller",
+    "price": 3999,
+    "quantity": 25
+  },
+  {
+    "id": "28",
+    "name": "Laptop Cooling Pad",
+    "image": "https://placehold.co/400x300?text=Cooling+Pad",
+    "price": 1499,
+    "quantity": 30
+  },
+  {
+    "id": "29",
+    "name": "Smart LED Bulb",
+    "image": "https://placehold.co/400x300?text=LED+Bulb",
+    "price": 599,
+    "quantity": 50
+  },
+  {
+    "id": "30",
+    "name": "Air Purifier",
+    "image": "https://placehold.co/400x300?text=Air+Purifier",
+    "price": 8999,
+    "quantity": 14
+  },
+  {
+    "id": "31",
+    "name": "Electric Toothbrush",
+    "image": "https://placehold.co/400x300?text=Toothbrush",
+    "price": 1999,
+    "quantity": 22
+  },
+  {
+    "id": "32",
+    "name": "Portable Projector",
+    "image": "https://placehold.co/400x300?text=Projector",
+    "price": 12999,
+    "quantity": 9
+  },
+  {
+    "id": "33",
+    "name": "Smart Doorbell",
+    "image": "https://placehold.co/400x300?text=Smart+Doorbell",
+    "price": 5499,
+    "quantity": 11
+  },
+  {
+    "id": "34",
+    "name": "Fitness Smart Band",
+    "image": "https://placehold.co/400x300?text=Fitness+Band",
+    "price": 2499,
+    "quantity": 28
+  },
+  {
+    "id": "35",
+    "name": "Electric Trimmer",
+    "image": "https://placehold.co/400x300?text=Trimmer",
+    "price": 1799,
+    "quantity": 32
+  },
+  {
+    "id": "36",
+    "name": "Microwave Oven",
+    "image": "https://placehold.co/400x300?text=Microwave",
+    "price": 11999,
+    "quantity": 7
+  },
+  {
+    "id": "37",
+    "name": "Air Fryer",
+    "image": "https://placehold.co/400x300?text=Air+Fryer",
+    "price": 6999,
+    "quantity": 13
+  },
+  {
+    "id": "38",
+    "name": "Robot Vacuum Cleaner",
+    "image": "https://placehold.co/400x300?text=Robot+Vacuum",
+    "price": 24999,
+    "quantity": 6
+  },
+  {
+    "id": "39",
+    "name": "Office Chair",
+    "image": "https://placehold.co/400x300?text=Office+Chair",
+    "price": 8999,
+    "quantity": 16
+  },
+  {
+    "id": "40",
+    "name": "External Hard Drive 2TB",
+    "image": "https://placehold.co/400x300?text=Hard+Drive",
+    "price": 5999,
+    "quantity": 18
+  }
+]

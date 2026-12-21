@@ -1,0 +1,58 @@
+{
+  "name": "auth",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist",
+    "dev": "nodemon --exec \"node -r esbuild-register ./src/index.ts\" -e .ts",
+    "lint": "tsc --noEmit && eslint \"src/**/*.ts*\" --max-warnings 0",
+    "start": "node -r esbuild-register ./src/index.ts",
+    "test": "jest --detectOpenHandles"
+  },
+  "jest": {
+    "preset": "@repo/jest-presets/node"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "npm",
+      "version": "11.21.3"
+    }
+  },
+  "dependencies": {
+    "@repo/logger": "*",
+    "@repo/tailwind-config": "*",
+    "@tailwindcss/postcss": "^4.0.0",
+    "postcss": "^8.4.0",
+    "tailwindcss": "^4.0.0",
+    "body-parser": "^2.4.0",
+    "cookie-session": "^2.1.1",
+    "cors": "2.8.6",
+    "express": "5.2.1",
+    "express-validator": "^7.3.2",
+    "jsonwebtoken": "^9.0.3",
+    "mongodb-memory-server": "^12.1.0",
+    "mongoose": "^9.13.6"
+  },
+  "devDependencies": {
+    "@jest/globals": "30.5.1",
+    "@repo/eslint-config": "*",
+    "@repo/jest-presets": "*",
+    "@repo/typescript-config": "*",
+    "@types/body-parser": "1.19.6",
+    "@types/cookie-session": "^2.0.49",
+    "@types/cors": "2.8.19",
+    "@types/express": "5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/morgan": "1.9.10",
+    "@types/node": "22.20.2",
+    "@types/supertest": "7.2.1",
+    "esbuild": "0.28.2",
+    "esbuild-register": "3.6.0",
+    "eslint": "10.10.0",
+    "jest": "30.5.1",
+    "nodemon": "^3.1.14",
+    "supertest": "7.2.2",
+    "typescript": "7.0.2"
+  }
+}
