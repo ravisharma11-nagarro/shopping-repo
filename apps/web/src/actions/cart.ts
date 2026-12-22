@@ -3,7 +3,7 @@
 import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
 
-const API_URL = "http://localhost:3003/api/v1";
+const API_URL = "http://localhost:8000/api/v1";
 
 async function getAccessToken() {
   const cookieStore = await cookies();

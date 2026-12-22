@@ -19,8 +19,6 @@ const currency = new Intl.NumberFormat("en-IN", {
 export default async function CartPage() {
   const cart = await getAllItems();
 
-  console.log(cart);
-
   return (
     <main className="min-h-screen bg-gray-50 px-4 py-10">
       <div className="mx-auto max-w-6xl">

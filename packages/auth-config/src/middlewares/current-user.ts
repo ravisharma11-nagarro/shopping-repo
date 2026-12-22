@@ -19,7 +19,6 @@ export const currentUser = (
   res: Response,
   next: NextFunction
 ) => {
-  console.log("Testest current User", req)
   if (!req.session?.jwt) {
     return next();
   }

@@ -29,6 +29,7 @@
     "apps/api/auth",
     "apps/api/cart",
     "apps/api/products",
+    "apps/api/gateway",
     "packages/*"
   ],
   "dependencies": {

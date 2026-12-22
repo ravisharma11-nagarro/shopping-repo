@@ -15,6 +15,6 @@ v1Router.use(signoutRouter);
 v1Router.use(signupRouter);
 
 
-router.use('/api/v1', v1Router);
+router.use('/api/v1/auth', v1Router);
 
 export default router;

@@ -3,7 +3,7 @@
 import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
 
-const CART_API_URL = "localhost:3002";
+const CART_API_URL = "http://localhost:8000/api/v1";
 
 export async function addToCart(formData: FormData) {
   const productId = String(formData.get("productId") ?? "");
@@ -24,7 +24,7 @@ export async function addToCart(formData: FormData) {
   }
 
   const response = await fetch(
-    `${CART_API_URL}/api/v1/cart/items`,
+    `${CART_API_URL}/carts/items`,
     {
       method: "POST",
       headers: {

@@ -10,7 +10,7 @@ export type AuthState = {
   success?: string;
 };
 
-const API_URL = "http://localhost:3001/api/v1/users";
+const API_URL = "http://localhost:8000/api/v1/auth";
 
 export async function loginAction(
   _prevState: AuthState,
