@@ -1,4 +1,3 @@
-
 "use server";
 
 import { cookies } from "next/headers";
@@ -10,7 +9,7 @@ export type AuthState = {
   success?: string;
 };
 
-const API_URL = "http://localhost:8000/api/v1/auth";
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1/auth";
 
 export async function loginAction(
   _prevState: AuthState,
@@ -21,10 +20,6 @@ export async function loginAction(
 
   if (!email || !password) {
     return { error: "Email and password are required." };
-  }
-
-  if (!API_URL) {
-    return { error: "Authentication API is not configured." };
   }
 
   try {
@@ -41,8 +36,6 @@ export async function loginAction(
       return { error: "Invalid email or password." };
     }
 
-    const data = await response.json();
-      
     const setCookieHeaders = response.headers.getSetCookie();
   
     if (setCookieHeaders.length > 0) {
@@ -61,7 +54,7 @@ export async function loginAction(
       }
     }
   } catch {
-    return { error: "Unable to connect to authentication server." };
+    return { error: "Service temporarily unavailable. Please try again later." };
   }
 
   redirect("/");
@@ -79,9 +72,7 @@ export async function signupAction(
 ): Promise<AuthState> {
   const email = String(formData.get("email") ?? "").trim();
   const password = String(formData.get("password") ?? "");
-  const confirmPassword = String(
-    formData.get("confirmPassword") ?? ""
-  );
+  const confirmPassword = String(formData.get("confirmPassword") ?? "");
 
   if (!email || !password || !confirmPassword) {
     return { error: "All fields are required." };
@@ -95,10 +86,6 @@ export async function signupAction(
     return { error: "Passwords do not match." };
   }
 
-  if (!API_URL) {
-    return { error: "Authentication Server is not configured." };
-  }
-
   try {
     const response = await fetch(`${API_URL}/signup`, {
       method: "POST",
@@ -108,13 +95,11 @@ export async function signupAction(
       body: JSON.stringify({ email, password }),
       cache: "no-store",
     });
-
     if (!response.ok) {
       return { error: "Unable to create account. Please try again." };
     }
-
   } catch {
-    return { error: "Unable to connect to authentication server." };
+    return { error: "Service temporarily unavailable. Please try again later." };
   }
 
   redirect("/login?registered=true");

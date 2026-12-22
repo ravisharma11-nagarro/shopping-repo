@@ -14,7 +14,10 @@ router.put(
   '/products/:id',
   requireAuth,
   [
-    body('title').not().isEmpty().withMessage('Title is required'),
+    body('name')
+      .not()
+      .isEmpty()
+      .withMessage('Name is required'),
     body('price')
       .isFloat({ gt: 0 })
       .withMessage('Price must be provided and must be greater than 0'),
@@ -32,7 +35,7 @@ router.put(
     }
 
     product.set({
-      title: req.body.title,
+      title: req.body.name,
       price: req.body.price,
     });
     await product.save();

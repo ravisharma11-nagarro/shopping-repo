@@ -61,7 +61,7 @@ export default async function CartPage() {
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
             <section className="rounded-xl border border-gray-200 bg-white px-5 lg:col-span-2">
               {cart.items.map((item) => (
-                <CartItem key={item.cartItemId} item={item} />
+                <CartItem key={item.cartItemId} product={item} />
               ))}
             </section>
 

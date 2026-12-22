@@ -6,7 +6,7 @@ export interface Product {
   quantity: number;
 }
 
-const PRODUCT_API_URL = "http://localhost:3002";
+const PRODUCT_API_URL = process.env.PRODUCT_API_URL || "http://localhost:8000";
 
 export async function getProduct(
   productId: string

@@ -1,5 +1,8 @@
 import Image from "next/image";
-import { removeFromCart, updateCartQuantity } from "../../actions/cart";
+import {
+  removeFromCart,
+  updateCartQuantity
+} from "../../actions/cart";
 
 export interface CartItemData {
   cartItemId: string;
@@ -12,7 +15,9 @@ export interface CartItemData {
 }
 
 interface CartItemProps {
-  item: CartItemData;
+  key: string;
+  product: CartItemData;
+  cartQuantity?: Number;
 }
 
 const currency = new Intl.NumberFormat("en-IN", {
@@ -21,45 +26,42 @@ const currency = new Intl.NumberFormat("en-IN", {
   maximumFractionDigits: 2,
 });
 
-export default function CartItem({ item }: CartItemProps) {
-  const isMinimumQuantity = item.quantity <= 1;
-  const isMaximumQuantity = item.quantity >= 99;
+export default function CartItem({ key, cartQuantity, product }: CartItemProps) {
+  const isMinimumQuantity = product.quantity <= 1;
+  const isMaximumQuantity = product.quantity >= 99;
 
   return (
     <div className="flex flex-col gap-4 border-b border-gray-200 py-6 sm:flex-row sm:items-center">
-      {/* Product Image */}
       <Image
         width={96}
         height={96}
-        src={item.image}
-        alt={item.name}
-        unoptimized={item.image.includes("placehold.co")}
+        src={product.image}
+        alt={product.name}
+        unoptimized={product.image.includes("placehold.co")}
         className="h-24 w-24 rounded-lg object-cover"
       />
 
-      {/* Product Details */}
       <div className="min-w-0 flex-1">
         <h3 className="font-semibold text-gray-900">
-          {item.name}
+          {product.name}
         </h3>
 
         <p className="mt-1 text-sm text-gray-500">
-          {currency.format(item.price)} each
+          {currency.format(product.price)} each
         </p>
 
         <p className="mt-2 font-semibold text-gray-900">
-          {currency.format(item.subtotal)}
+          {currency.format(product.subtotal)}
         </p>
       </div>
 
-      {/* Quantity Controls */}
       <div className="flex items-center gap-2">
         <form action={updateCartQuantity}>
-          <input type="hidden" name="productId" value={item.productId} />
+          <input type="hidden" name="productId" value={product.productId} />
           <input
             type="hidden"
             name="quantity"
-            value={item.quantity - 1}
+            value={product.quantity - 1}
           />
 
           <button
@@ -73,15 +75,15 @@ export default function CartItem({ item }: CartItemProps) {
         </form>
 
         <span className="min-w-8 text-center text-sm font-semibold text-gray-900">
-          {item.quantity}
+          {product.quantity}
         </span>
 
         <form action={updateCartQuantity}>
-          <input type="hidden" name="productId" value={item.productId} />
+          <input type="hidden" name="productId" value={product.productId} />
           <input
             type="hidden"
             name="quantity"
-            value={item.quantity + 1}
+            value={product.quantity + 1}
           />
 
           <button
@@ -95,13 +97,12 @@ export default function CartItem({ item }: CartItemProps) {
         </form>
       </div>
 
-      {/* Remove */}
       <form action={removeFromCart}>
-        <input type="hidden" name="productId" value={item.productId} />
+        <input type="hidden" name="productId" value={product.productId} />
 
         <button
           type="submit"
-          aria-label={`Remove ${item.name} from cart`}
+          aria-label={`Remove ${product.name} from cart`}
           title="Remove item"
           className="flex h-9 w-9 items-center justify-center rounded-lg text-red-600 transition hover:bg-red-50 hover:text-red-700"
         >

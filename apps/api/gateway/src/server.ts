@@ -1,21 +1,26 @@
-import express from 'express';
+import express, { Request, Response } from 'express';
 import helmet from 'helmet';
 import cors from 'cors';
+import type { Socket } from 'node:net';
 import rateLimit from 'express-rate-limit';
 import { createProxyMiddleware } from 'http-proxy-middleware';
 import { config, serviceRoutes } from './config';
 import { resolveServiceUrl } from './consul';
-import { verifyJwt } from './middlewares/auth';
 import aggregateRouter from './routes/aggregate';
 import { log } from '@repo/logger';
+
+const allowedOrigins = process.env.ALLOWED_ORIGINS
+  ? (process.env.ALLOWED_ORIGINS)
+    .split(',').map((url) => url.trim())
+  : ['http://localhost:3000', 'http://localhost:3001'];
 
 const app = express();
 
 app.use(helmet());
 app.use(
   cors({
-    // origin: process.env.FRONTEND_URL || 'http://localhost:3000',
-    // credentials: true,
+    origin: allowedOrigins,
+    credentials: true,
   })
 );
 app.use(
@@ -27,7 +32,6 @@ app.use(
   })
 );
 
-// Health endpoints
 app.get('/health', (_req, res) => {
   res.json({ status: 'UP', service: 'api-gateway' });
 });
@@ -55,17 +59,15 @@ app.get('/health/services', async (_req, res) => {
   res.status(allUp ? 200 : 503).json({ gateway: 'UP', services: checks });
 });
 
-// Aggregated endpoint (products + optional cart)
 app.use('/api/v1/aggregate', express.json(), aggregateRouter);
 
-// Dynamic proxy routes
 serviceRoutes.forEach((route) => {
   const proxy = createProxyMiddleware({
     changeOrigin: true,
     router: async () => resolveServiceUrl(route.serviceName),
-    pathRewrite: (_path, req) => (req as express.Request).originalUrl,
+    pathRewrite: (_path: string, req: Request) => (req).originalUrl,
     on: {
-      error: (err, _req, res) => {
+      error: (err: Error, _req: Request, res: Response | Socket) => {
         if ('writeHead' in res && !res.headersSent) {
           res.writeHead(502, { 'Content-Type': 'application/json' });
           res.end(
@@ -79,15 +81,12 @@ serviceRoutes.forEach((route) => {
     },
   });
 
-  // if (route.protected) {
-  //   app.use(route.path, verifyJwt, proxy);
-  // } else {
-    app.use(route.path, proxy);
-  // }
+  app.use(route.path, proxy);
 });
 
 app.use((_req, res) => {
-  res.status(404).json({ error: 'Gateway route not found' });
+  log(`[Gateway] Gate way service Unavailable`);
+  res.status(404).json({ error: 'Service temporarily unavailable. Please try again later.' });
 });
 
 app.listen(config.port, () => {

@@ -21,20 +21,18 @@ function extractUser(req: Request): boolean {
   return true;
 }
 
-// Strict: blocks unauthenticated requests (used on /api/cart)
 export function verifyJwt(req: Request, res: Response, next: NextFunction): void {
   try {
     if (!extractUser(req)) {
-      res.status(401).json({ error: 'Authentication required to access cart' });
+      res.status(401).json({ error: 'Create an account or sign in to access view Cart' });
       return;
     }
     next();
   } catch {
-    res.status(401).json({ error: 'Invalid or expired token' });
+    res.status(401).json({ error: 'Unable to access your account. Please log in again.' });
   }
 }
 
-// Optional: attaches user if token exists, otherwise continues as guest
 export function optionalJwt(req: Request, _res: Response, next: NextFunction): void {
   try {
     extractUser(req);

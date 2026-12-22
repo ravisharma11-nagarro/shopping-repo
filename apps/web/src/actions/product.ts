@@ -1,5 +1,5 @@
 
-const API_URL = "http://localhost:8000/api/v1";
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1";
 
 export interface Product {
   id: string;
@@ -12,12 +12,8 @@ export interface Product {
 
 
 export async function getProducts(): Promise<Product[]> {
-  if (!API_URL) {
-    throw new Error("PRODUCT_API_URL is not configured.");
-  }
 
-  const response = await fetch(
-    `${API_URL}/products`,
+  const response = await fetch(`${API_URL}/products`,
     {
       method: "GET",
       cache: "no-store",

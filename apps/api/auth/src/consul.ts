@@ -11,7 +11,7 @@ interface ConsulRegisterOptions {
 
 export async function registerWithConsul({
   serviceName,
-  port = 3001,
+  port,
   consulUrl = process.env.CONSUL_URL || 'http://localhost:8500',
   serviceHost = process.env.SERVICE_HOST || '127.0.0.1',
   healthHost = process.env.CONSUL_HEALTH_HOST || 'host.docker.internal',

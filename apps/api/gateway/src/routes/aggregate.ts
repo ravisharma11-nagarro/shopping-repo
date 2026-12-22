@@ -33,7 +33,6 @@ router.get('/', optionalJwt, async (req: Request, res: Response) => {
     }
     : {};
 
-  // Always fetch products; only fetch cart if user is authenticated
   const [productsResult, cartResult] = await Promise.all([
     fetchServiceData('products', '/products', {}, []),
     userId
@@ -42,7 +41,7 @@ router.get('/', optionalJwt, async (req: Request, res: Response) => {
   ]);
 
   if (!productsResult.ok && !cartResult.ok) {
-    res.status(502).json({ error: 'Downstream services unavailable' });
+    res.status(502).json({ error: 'Service temporarily unavailable. Please try again later.' });
     return;
   }
 

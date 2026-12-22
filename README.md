@@ -61,11 +61,11 @@ A production-ready microservices architecture built with **Node.js**, **TypeScri
 
 ## Environment Variables
 
-Create a `.env` file in the root of `ts-api-gateway`:
+Create a `.env` file in the root of `gateway`:
 
 ```env
 PORT=8000
-JWT_SECRET=super-secret-jwt-key
+JWT_SECRET=SECRET
 CONSUL_URL=http://localhost:8500
 FRONTEND_URL=http://localhost:3000
 ```
@@ -92,7 +92,7 @@ docker run -d --name consul -p 8500:8500 --add-host=host.docker.internal:host-ga
 
 ### 2. Start the API Gateway (`:8000`)
 ```bash
-cd ts-api-gateway
+cd gateway
 npm install
 npm run dev
 ```
@@ -102,18 +102,18 @@ Open separate terminals for each service:
 
 ```bash
 # Auth Service (:3001)
-cd auth-service && npm install && npm run dev
+cd auth && npm install && npm run dev
 
 # Products Service (:3002)
-cd products-service && npm install && npm run dev
+cd products && npm install && npm run dev
 
 # Cart Service (:3003)
-cd cart-service && npm install && npm run dev
+cd cart && npm install && npm run dev
 ```
 
 ### 4. Start the Next.js API Docs & Playground (`:3000`)
 ```bash
-cd api-docs
+cd docs
 npm install
 npm run dev
 ```
@@ -129,8 +129,8 @@ Open **`http://localhost:3000`** in your browser.
 | **All Services Combined** | `http://localhost:8000/health/services` | Aggregated health status of all 3 services |
 | **Auth Health (via Gateway)** | `http://localhost:8000/api/v1/auth/health` | Public |
 | **Products Health (via Gateway)** | `http://localhost:8000/api/v1/products/health` | Public |
-| **Cart Health (via Gateway)** | `http://localhost:8000/api/v1/cart/health` | Requires valid JWT cookie |
-| **Consul Healthy Instances** | `http://localhost:8500/v1/health/service/<name>?passing=true` | Replace `<name>` with `auth`, `products`, or `cart` |
+| **Cart Health (via Gateway)** | `http://localhost:8000/api/v1/carts/health` | Requires valid JWT cookie |
+| **Consul Healthy Instances** | `http://localhost:8500/v1/health/service/<name>?passing=true` | Replace `<name>` with `auth`, `products`, or `carts` |
 
 ---
 

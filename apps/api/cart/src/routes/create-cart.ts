@@ -1,5 +1,5 @@
-import express, { Request, Response, NextFunction } from "express";
 import { body } from "express-validator";
+import express, { Request, Response, NextFunction } from "express";
 import { requireAuth, validateRequest } from "@repo/auth-config";
 
 import { Cart } from "../models/cart";
@@ -31,14 +31,12 @@ router.post(
         });
       }
 
-      // Find or create user's cart.
       const cart = await Cart.findOneAndUpdate(
         { userId },
         { $setOnInsert: { userId } },
         { new: true, upsert: true }
       );
 
-      // Add quantity if product already exists.
       let cartItem = await CartItem.findOne({
         cartId: cart._id,
         productId,

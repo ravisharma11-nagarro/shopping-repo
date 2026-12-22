@@ -1,3 +1,4 @@
+import { log, warn } from '@repo/logger';
 import { config, serviceRoutes } from './config';
 
 interface ConsulHealthEntry {
@@ -26,8 +27,8 @@ export async function resolveServiceUrl(serviceName: string): Promise<string> {
         return `http://${host}:${selected.Service.Port}`;
       }
     }
-  } catch {
-    // Fall through to local fallback URL if Consul is offline
+  } catch(error) {
+    warn(`[Gateway] Error message: ${error || ''}`)
   }
 
   const route = serviceRoutes.find((r) => r.serviceName === serviceName);

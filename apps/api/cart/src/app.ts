@@ -5,30 +5,30 @@ import { errorHandler, NotFoundError, currentUser } from '@repo/auth-config';
 import router from './routes/index';
 
 const app = express();
-app.set('trust proxy', true);
-app.use(json());
-app.use(
-  cookieSession({
-    signed: false,
-    secure: false,
+app
+  .set('trust proxy', true)
+  .use(json())
+  .use(
+    cookieSession({
+      signed: false,
+      secure: false,
+    })
+  )
+  .use(currentUser)
+  .use(router)
+
+  .get('/health', (_req, res) => {
+    res.status(200).json({
+      status: 'UP',
+      service: 'cart',
+      timestamp: new Date().toISOString(),
+    });
   })
-);
-app.use(currentUser);
 
-app.use(router);
+  .all('/{*splat}', async (req, res) => {
+    throw new NotFoundError();
+  })
 
-app.get('/health', (_req, res) => {
-  res.status(200).json({
-    status: 'UP',
-    service: 'cart',
-    timestamp: new Date().toISOString(),
-  });
-});
-
-app.all('/{*splat}', async (req, res) => {
-  throw new NotFoundError();
-});
-
-app.use(errorHandler);
+  .use(errorHandler);
 
 export { app };
