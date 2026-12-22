@@ -9,7 +9,7 @@ import { getProduct } from "../services/product.service";
 const router = express.Router();
 
 router.patch(
-  "/carts/:productId",
+  "/carts/items/:productId",
   requireAuth,
   [
     body("quantity")

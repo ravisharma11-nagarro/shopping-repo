@@ -9,7 +9,7 @@ import { getProduct } from "../services/product.service";
 const router = express.Router();
 
 router.post(
-  "/carts",
+  "/carts/items",
   requireAuth,
   [
     body("productId").trim().notEmpty().withMessage("Product ID is required"),

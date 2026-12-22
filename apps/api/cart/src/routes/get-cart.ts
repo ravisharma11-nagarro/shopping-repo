@@ -8,7 +8,7 @@ import { getProduct } from "../services/product.service";
 const router = express.Router();
 
 router.get(
-  "/carts",
+  "/carts/items",
   requireAuth,
   async (req: Request, res: Response, next: NextFunction) => {
     try {
