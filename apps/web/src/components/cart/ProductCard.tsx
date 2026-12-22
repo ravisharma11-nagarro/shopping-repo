@@ -1,6 +1,7 @@
 
+import Link from "next/link";
 import { addToCart } from "../../actions/cart";
-
+import Image from "next/image";
 export interface Product {
   id: string;
   name: string;
@@ -21,7 +22,7 @@ export default function ProductCard({
   return (
     <div className="overflow-hidden rounded-lg border border-gray-200">
       <div className="flex h-48 items-center justify-center bg-gray-50">
-        <img
+        <Image
           src={product.image}
           alt={product.name}
           className="h-full w-full object-contain p-4"
@@ -40,7 +41,7 @@ export default function ProductCard({
         </p>
 
         {isLoggedIn ? (
-          <form action={addToCart.bind(null, product.id)}>
+          <form action={addToCart.bind(null, product?.id)}>
             <button
               type="submit"
               disabled={product.quantity <= 0}
@@ -50,12 +51,12 @@ export default function ProductCard({
             </button>
           </form>
         ) : (
-          <a
+          <Link
             href="/login"
             className="mt-4 block w-full rounded-md bg-black px-4 py-2.5 text-center text-sm text-white hover:bg-gray-800"
           >
             Login to Add to Cart
-          </a>
+          </Link>
         )}
       </div>
     </div>

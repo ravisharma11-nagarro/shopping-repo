@@ -1,14 +1,7 @@
-
-import { cookies } from "next/headers";
 import Link from "next/link";
-import { getAllItems } from "../../actions/cart";
-import CartItem from "../../components/cart/CartItem";
-
-interface CartResponse {
-  cartId?: string;
-  items: any[];
-  total: number;
-}
+import { redirect } from "next/navigation";
+import { getAllItems } from "../../../actions/cart";
+import CartItem, { CartItemData } from "../../../components/cart/CartItem";
 
 const currency = new Intl.NumberFormat("en-IN", {
   style: "currency",
@@ -17,7 +10,22 @@ const currency = new Intl.NumberFormat("en-IN", {
 });
 
 export default async function CartPage() {
-  const cart = await getAllItems();
+  let cart: {
+    cartId?: string;
+    items: CartItemData[];
+    total: number;
+  };
+
+  try {
+    cart = await getAllItems();
+  } catch {
+    redirect("/login?redirect=/cart");
+  }
+
+  const totalItems = cart.items.reduce(
+    (total, item) => total + item.quantity,
+    0
+  );
 
   return (
     <main className="min-h-screen bg-gray-50 px-4 py-10">
@@ -28,7 +36,7 @@ export default async function CartPage() {
           </h1>
 
           <p className="mt-2 text-gray-500">
-            {cart.items.length} items in your cart
+            {totalItems} {totalItems === 1 ? "item" : "items"} in your cart
           </p>
         </div>
 
@@ -63,7 +71,7 @@ export default async function CartPage() {
               </h2>
 
               <div className="mt-6 flex justify-between text-sm text-gray-600">
-                <span>Subtotal</span>
+                <span>Items ({totalItems})</span>
                 <span>{currency.format(cart.total)}</span>
               </div>
 

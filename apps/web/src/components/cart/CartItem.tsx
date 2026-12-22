@@ -1,4 +1,4 @@
-
+import Image from "next/image";
 import { removeFromCart, updateCartQuantity } from "../../actions/cart";
 
 export interface CartItemData {
@@ -24,7 +24,9 @@ const currency = new Intl.NumberFormat("en-IN", {
 export default function CartItem({ item }: CartItemProps) {
   return (
     <div className="flex flex-col gap-4 border-b border-gray-200 py-6 sm:flex-row sm:items-center">
-      <img
+      <Image
+        width={'96'}
+        height={'96'}
         src={item.image}
         alt={item.name}
         className="h-24 w-24 rounded-lg object-cover"

@@ -1,8 +1,8 @@
 
 import Link from "next/link";
-import Form from "../../components/form/Form";
-import { signupAction } from "../../actions/auth";
-import FormField from "../../components/form/FormField";
+import Form from "../../../components/form/Form";
+import { signupAction } from "../../../actions/auth";
+import FormField from "../../../components/form/FormField";
 
 export default function RegisterPage() {
   return (

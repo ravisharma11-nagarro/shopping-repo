@@ -67,6 +67,12 @@ export async function loginAction(
   redirect("/");
 }
 
+export async function isUserLoggedin() {
+    const cookieStore = await cookies();
+    const isLoggedIn = !!cookieStore.get("session")?.value;
+    return isLoggedIn;
+}
+
 export async function signupAction(
   _prevState: AuthState,
   formData: FormData

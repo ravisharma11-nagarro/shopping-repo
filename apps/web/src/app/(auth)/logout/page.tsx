@@ -1,5 +1,6 @@
 
-import { logoutAction } from "../../actions/auth";
+import Link from "next/link";
+import { logoutAction } from "../../../actions/auth";
 
 export default function LogoutPage() {
   return (
@@ -23,12 +24,12 @@ export default function LogoutPage() {
           </button>
         </form>
 
-        <a
-          href="/dashboard"
+        <Link
+          href="/"
           className="mt-4 block text-center text-sm text-gray-500 hover:underline"
         >
           Cancel
-        </a>
+        </Link>
 
       </div>
     </main>

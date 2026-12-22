@@ -1,8 +1,8 @@
 
 import Link from "next/link";
-import Form from "../../components/form/Form";
-import FormField from "../../components/form/FormField";
-import { loginAction } from "../../actions/auth";
+import Form from "../../../components/form/Form";
+import FormField from "../../../components/form/FormField";
+import { loginAction } from "../../../actions/auth";
 
 export default function LoginPage() {
   return (
