@@ -147,11 +147,11 @@ Open **`http://localhost:3000`** in your browser.
 * `POST /api/v1/products` — Create a new product
 
 ### Cart (`:3003` via `:8000/api/v1/cart` — **Requires JWT Cookie**)
-* `GET /api/v1/cart` — Get current user's cart
-* `POST /api/v1/cart` — Add item to cart
-* `PUT /api/v1/cart/:id` — Update cart item quantity
-* `DELETE /api/v1/cart/:id` — Remove single item from cart
-* `DELETE /api/v1/cart` — Clear entire cart
+* `GET /api/v1/carts/items` — Get current user's cart
+* `POST /api/v1/carts/items` — Add item to cart
+* `PUT /api/v1/carts/items/:id` — Update cart item quantity
+* `DELETE /api/v1/carts/items/:id` — Remove single item from cart
+* `DELETE /api/v1/carts/items` — Clear entire cart
 
 ### Aggregator (`:8000/api/v1/aggregate`)
 * `GET /api/v1/aggregate` — Returns `{ products, cart }` in a single request (`cart` is `null` for unauthenticated guests).
