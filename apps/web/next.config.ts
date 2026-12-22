@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 import path from "node:path";
 
+const DOCS_URL = "http://localhost:3004";
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
 
@@ -25,6 +27,18 @@ const nextConfig: NextConfig = {
     ],
     dangerouslyAllowSVG: true,
     contentDispositionType: "attachment",
+  },
+  async rewrites() {
+    return [
+      {
+        source: "/docs",
+        destination: `${DOCS_URL}/docs`,
+      },
+      {
+        source: "/docs/:path*",
+        destination: `${DOCS_URL}/docs/:path*`,
+      },
+    ];
   },
 };
 

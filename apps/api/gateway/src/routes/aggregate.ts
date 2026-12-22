@@ -27,9 +27,10 @@ router.get('/', optionalJwt, async (req: Request, res: Response) => {
   const userId = req.user?.id;
   const forwardHeaders: Record<string, string> = userId
     ? {
-        'x-user-id': userId,
-        'x-user-role': req.user?.role ?? 'user',
-      }
+      'x-user-id': userId,
+      'x-user-role': req.user?.role ?? 'user',
+      ...(req.headers.cookie ? { cookie: req.headers.cookie } : {}),
+    }
     : {};
 
   // Always fetch products; only fetch cart if user is authenticated

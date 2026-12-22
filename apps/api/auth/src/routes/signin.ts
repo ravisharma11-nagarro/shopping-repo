@@ -53,8 +53,5 @@ router.post(
     res.status(200).send(existingUser);
   }
 );
-router.get('/test', (req, res) => {
-  res.send({ "hello": "index" });
-});
 
 export { router as signinRouter };

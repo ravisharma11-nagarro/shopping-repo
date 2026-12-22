@@ -22,16 +22,22 @@ const currency = new Intl.NumberFormat("en-IN", {
 });
 
 export default function CartItem({ item }: CartItemProps) {
+  const isMinimumQuantity = item.quantity <= 1;
+  const isMaximumQuantity = item.quantity >= 99;
+
   return (
     <div className="flex flex-col gap-4 border-b border-gray-200 py-6 sm:flex-row sm:items-center">
+      {/* Product Image */}
       <Image
-        width={'96'}
-        height={'96'}
+        width={96}
+        height={96}
         src={item.image}
         alt={item.name}
+        unoptimized={item.image.includes("placehold.co")}
         className="h-24 w-24 rounded-lg object-cover"
       />
 
+      {/* Product Details */}
       <div className="min-w-0 flex-1">
         <h3 className="font-semibold text-gray-900">
           {item.name}
@@ -46,47 +52,77 @@ export default function CartItem({ item }: CartItemProps) {
         </p>
       </div>
 
-      <div className="flex items-center gap-4">
-        <form action={updateCartQuantity} className="flex items-center gap-2">
+      {/* Quantity Controls */}
+      <div className="flex items-center gap-2">
+        <form action={updateCartQuantity}>
+          <input type="hidden" name="productId" value={item.productId} />
           <input
             type="hidden"
-            name="productId"
-            value={item.productId}
-          />
-
-          <input
-            type="number"
             name="quantity"
-            min="1"
-            max="99"
-            defaultValue={item.quantity}
-            required
-            className="w-16 rounded-lg border border-gray-300 px-2 py-2 text-center text-sm"
+            value={item.quantity - 1}
           />
 
           <button
             type="submit"
-            className="rounded-lg border border-gray-300 px-3 py-2 text-sm hover:bg-gray-100"
+            disabled={isMinimumQuantity}
+            aria-label="Decrease quantity"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-gray-300 text-lg font-medium hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40"
           >
-            Update
+            −
           </button>
         </form>
 
-        <form action={removeFromCart}>
+        <span className="min-w-8 text-center text-sm font-semibold text-gray-900">
+          {item.quantity}
+        </span>
+
+        <form action={updateCartQuantity}>
+          <input type="hidden" name="productId" value={item.productId} />
           <input
             type="hidden"
-            name="productId"
-            value={item.productId}
+            name="quantity"
+            value={item.quantity + 1}
           />
 
           <button
             type="submit"
-            className="text-sm font-medium text-red-600 hover:text-red-700"
+            disabled={isMaximumQuantity}
+            aria-label="Increase quantity"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-gray-300 text-lg font-medium hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40"
           >
-            Remove
+            +
           </button>
         </form>
       </div>
+
+      {/* Remove */}
+      <form action={removeFromCart}>
+        <input type="hidden" name="productId" value={item.productId} />
+
+        <button
+          type="submit"
+          aria-label={`Remove ${item.name} from cart`}
+          title="Remove item"
+          className="flex h-9 w-9 items-center justify-center rounded-lg text-red-600 transition hover:bg-red-50 hover:text-red-700"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M3 6h18" />
+            <path d="M8 6V4h8v2" />
+            <path d="m19 6-1 14H6L5 6" />
+            <path d="M10 11v5M14 11v5" />
+          </svg>
+        </button>
+      </form>
     </div>
   );
 }
