@@ -10,12 +10,20 @@ app.use(json());
 app.use(
   cookieSession({
     signed: false,
-    secure: process.env.NODE_ENV !== 'test',
+    secure: false,
   })
 );
 app.use(currentUser);
 
 app.use(router);
+
+app.get('/health', (_req, res) => {
+  res.status(200).json({
+    status: 'UP',
+    service: 'cart',
+    timestamp: new Date().toISOString(),
+  });
+});
 
 app.all('/{*splat}', async (req, res) => {
   throw new NotFoundError();

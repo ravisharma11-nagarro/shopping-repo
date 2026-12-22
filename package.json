@@ -25,9 +25,11 @@
     }
   },
   "workspaces": [
+    "apps/docs",
     "apps/web",
     "apps/api/auth",
     "apps/api/cart",
+    "apps/api/gateway",
     "apps/api/products",
     "packages/*"
   ],

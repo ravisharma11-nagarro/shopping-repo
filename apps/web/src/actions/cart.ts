@@ -3,32 +3,34 @@
 import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
 
-const API_URL = "http://localhost:3002/api/v1";
+const API_URL = "http://localhost:8000/api/v1";
 
 async function getAccessToken() {
   const cookieStore = await cookies();
-  return cookieStore.get("session")?.value;
+  return cookieStore.getAll().map((c) => `${c.name}=${c.value}`).join("; ");;
 }
 
 async function cartRequest(
   endpoint: string,
   method: string,
-  body?: Record<string, unknown>
+  body?: Record<string, unknown>,
+  validate?: boolean
 ) {
-  const token = await getAccessToken();
+  const cookie = await getAccessToken();
 
-  if (!token) {
+  if (!cookie) {
     throw new Error("Please login to manage your cart.");
   }
 
   if (!API_URL) {
-    throw new Error("CART_API_URL is not configured.");
+    throw new Error("CART is not configured.");
   }
 
-  const response = await fetch(`${API_URL}/api/v1/cart`, {
+  const response = await fetch(`${API_URL}/carts${endpoint}`, {
     method,
     headers: {
       "Content-Type": "application/json",
+      Cookie: cookie,
     },
     ...(body ? { body: JSON.stringify(body) } : {}),
     cache: "no-store",
@@ -39,7 +41,7 @@ async function cartRequest(
     throw new Error(message || "Cart request failed.");
   }
 
-  revalidatePath("/products");
+  validate && revalidatePath("/cart");
 
   return response.status === 204 ? null : response.json();
 }
@@ -54,7 +56,8 @@ export async function addToCart(formData: FormData) {
   await cartRequest(
     "/items",
     "POST",
-    { productId, quantity: 1 }
+    { productId, quantity: 1 },
+    true
   );
 }
 
@@ -69,7 +72,8 @@ export async function updateCartQuantity(formData: FormData) {
   await cartRequest(
     `/items/${encodeURIComponent(productId)}`,
     "PATCH",
-    { quantity }
+    { quantity },
+    true
   );
 }
 
@@ -82,6 +86,17 @@ export async function removeFromCart(formData: FormData) {
 
   await cartRequest(
     `/items/${encodeURIComponent(productId)}`,
-    "DELETE"
+    "DELETE",
+    {},
+    true
   );
+}
+
+export async function getAllItems() {
+  const products = await cartRequest(
+    `/items`,
+    "GET"
+  );
+
+  return products;
 }

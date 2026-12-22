@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "build": "next build",
-    "dev": "next dev",
+    "dev": "next dev --port 3000",
     "lint": "eslint . --max-warnings 0",
     "start": "next start"
   },
@@ -15,8 +15,8 @@
   },
   "devDependencies": {
     "@repo/eslint-config": "*",
-    "@repo/tailwind-config": "^0.0.0",
     "@repo/typescript-config": "*",
+    "@repo/tailwind-config": "^0.0.0",
     "@repo/ui": "^0.0.0",
     "@types/node": "22.20.2",
     "@types/react": "19.3.0",

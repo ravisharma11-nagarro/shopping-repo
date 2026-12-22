@@ -8,7 +8,7 @@ import { User } from '../models/user';
 const router = express.Router();
 
 router.post(
-  '/users/signup',
+  '/signup',
   [
     body('email')
       .isEmail()

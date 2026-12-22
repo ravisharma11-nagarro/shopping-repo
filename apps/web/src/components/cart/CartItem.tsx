@@ -1,93 +1,128 @@
-
 import Image from "next/image";
-import {
-  removeFromCart,
-  updateCartQuantity,
-} from "../../actions/cart";
+import { removeFromCart, updateCartQuantity } from "../../actions/cart";
 
-import type { Product } from "./ProductCard";
-
-interface CartItemProps {
-  product: Product;
-  cartQuantity: number;
+export interface CartItemData {
+  cartItemId: string;
+  productId: string;
+  name: string;
+  image: string;
+  price: number;
+  quantity: number;
+  subtotal: number;
 }
 
-export default function CartItem({
-  product,
-  cartQuantity,
-}: CartItemProps) {
-  const total = product.price * cartQuantity;
+interface CartItemProps {
+  item: CartItemData;
+}
+
+const currency = new Intl.NumberFormat("en-IN", {
+  style: "currency",
+  currency: "INR",
+  maximumFractionDigits: 2,
+});
+
+export default function CartItem({ item }: CartItemProps) {
+  const isMinimumQuantity = item.quantity <= 1;
+  const isMaximumQuantity = item.quantity >= 99;
 
   return (
-    <div className="flex items-center gap-4 border-b border-gray-200 py-5">
-      // eslint-disable-next-line @next/next/no-img-element
+    <div className="flex flex-col gap-4 border-b border-gray-200 py-6 sm:flex-row sm:items-center">
+      {/* Product Image */}
       <Image
-        src={product.image}
-        alt={product.name}
-        className="size-20 rounded-md border border-gray-200 object-contain p-2"
+        width={96}
+        height={96}
+        src={item.image}
+        alt={item.name}
+        unoptimized={item.image.includes("placehold.co")}
+        className="h-24 w-24 rounded-lg object-cover"
       />
 
+      {/* Product Details */}
       <div className="min-w-0 flex-1">
-        <h4 className="truncate font-medium">{product.name}</h4>
+        <h3 className="font-semibold text-gray-900">
+          {item.name}
+        </h3>
 
         <p className="mt-1 text-sm text-gray-500">
-          ₹{product.price.toLocaleString("en-IN")} each
+          {currency.format(item.price)} each
         </p>
 
-        <p className="mt-2 font-semibold">
-          ₹{total.toLocaleString("en-IN")}
+        <p className="mt-2 font-semibold text-gray-900">
+          {currency.format(item.subtotal)}
         </p>
       </div>
 
-      <div className="flex items-center gap-3">
-        <form
-          action={updateCartQuantity.bind(
-            null,
-            product.id,
-            cartQuantity - 1
-          )}
-        >
+      {/* Quantity Controls */}
+      <div className="flex items-center gap-2">
+        <form action={updateCartQuantity}>
+          <input type="hidden" name="productId" value={item.productId} />
+          <input
+            type="hidden"
+            name="quantity"
+            value={item.quantity - 1}
+          />
+
           <button
             type="submit"
-            disabled={cartQuantity <= 1}
+            disabled={isMinimumQuantity}
             aria-label="Decrease quantity"
-            className="flex size-8 items-center justify-center rounded border border-gray-300 disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-gray-300 text-lg font-medium hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40"
           >
-            -
+            −
           </button>
         </form>
 
-        <span className="w-6 text-center text-sm font-medium">
-          {cartQuantity}
+        <span className="min-w-8 text-center text-sm font-semibold text-gray-900">
+          {item.quantity}
         </span>
 
-        <form
-          action={updateCartQuantity.bind(
-            null,
-            product.id,
-            cartQuantity + 1
-          )}
-        >
+        <form action={updateCartQuantity}>
+          <input type="hidden" name="productId" value={item.productId} />
+          <input
+            type="hidden"
+            name="quantity"
+            value={item.quantity + 1}
+          />
+
           <button
             type="submit"
-            disabled={cartQuantity >= product.quantity}
+            disabled={isMaximumQuantity}
             aria-label="Increase quantity"
-            className="flex size-8 items-center justify-center rounded border border-gray-300 disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-gray-300 text-lg font-medium hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40"
           >
             +
           </button>
         </form>
-
-        <form action={removeFromCart.bind(null, product.id)}>
-          <button
-            type="submit"
-            aria-label="Remove product"
-            className="ml-2 text-xl text-gray-500 hover:text-red-600"
-          >
-            ×
-          </button>
-        </form>
       </div>
+
+      {/* Remove */}
+      <form action={removeFromCart}>
+        <input type="hidden" name="productId" value={item.productId} />
+
+        <button
+          type="submit"
+          aria-label={`Remove ${item.name} from cart`}
+          title="Remove item"
+          className="flex h-9 w-9 items-center justify-center rounded-lg text-red-600 transition hover:bg-red-50 hover:text-red-700"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M3 6h18" />
+            <path d="M8 6V4h8v2" />
+            <path d="m19 6-1 14H6L5 6" />
+            <path d="M10 11v5M14 11v5" />
+          </svg>
+        </button>
+      </form>
     </div>
   );
 }

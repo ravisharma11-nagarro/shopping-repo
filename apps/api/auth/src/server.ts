@@ -31,7 +31,16 @@ export const createServer = (): Express => {
 
   app.use(router);
 
+  app.get('/health', (_req, res) => {
+    res.status(200).json({
+      status: 'UP',
+      service: 'auth',
+      timestamp: new Date().toISOString(),
+    });
+  });
+
   app.all('/{*splat}', async (req, res) => {
+    log(req)
     throw new NotFoundError();
   });
 

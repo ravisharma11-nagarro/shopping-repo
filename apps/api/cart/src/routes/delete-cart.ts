@@ -7,7 +7,7 @@ import { CartItem } from "../models/cart-item";
 const router = express.Router();
 
 router.delete(
-  "/carts/:productId",
+  "/carts/items/:productId",
   requireAuth,
   async (req: Request, res: Response, next: NextFunction) => {
     try {

@@ -9,7 +9,7 @@ import { validateRequest, BadRequestError } from '@repo/auth-config';
 const router = express.Router();
 
 router.post(
-  '/users/signin',
+  '/signin',
   [
     body('email')
       .isEmail()
@@ -53,8 +53,5 @@ router.post(
     res.status(200).send(existingUser);
   }
 );
-router.get('/users/test', (req, res) => {
-  res.send({ "hello": "index" });
-});
 
 export { router as signinRouter };
