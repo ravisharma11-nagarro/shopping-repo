@@ -2,7 +2,7 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 export const config = {
-  port: Number(process.env.PORT) || 8000,
+  port: Number(process.env.GATEWAY_PORT) || 8000,
   jwtSecret: process.env.JWT_SECRET || 'SECRET',
   consulUrl: process.env.CONSUL_URL || 'http://localhost:8500',
 };
@@ -18,19 +18,19 @@ export const serviceRoutes: RouteRule[] = [
   {
     path: '/api/v1/auth',
     serviceName: 'auth',
-    fallbackUrl: 'http://localhost:3001',
+    fallbackUrl: process.env.AUTH_API_URL || 'http://localhost:3001',
     protected: false,
   },
   {
     path: '/api/v1/products',
     serviceName: 'products',
-    fallbackUrl: 'http://localhost:3002',
+    fallbackUrl: process.env.PRODUCT_API_URL || 'http://localhost:3002',
     protected: false,
   },
   {
     path: '/api/v1/carts',
     serviceName: 'carts',
-    fallbackUrl: 'http://localhost:3003',
+    fallbackUrl: process.env.CART_API_URL|| 'http://localhost:3003',
     protected: true,
   },
 ];

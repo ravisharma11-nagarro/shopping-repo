@@ -36,16 +36,14 @@ router.post(
       throw new BadRequestError('Invalid Credentials');
     }
 
-    // Generate JWT
     const userJwt = jwt.sign(
       {
         id: existingUser.id,
         email: existingUser.email
       },
-      "SECRET"
+      process.env.JWT_SECRET || "SECRET"
     );
 
-    // Store it on session object
     req.session = {
       jwt: userJwt
     };

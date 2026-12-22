@@ -4,13 +4,16 @@ import { log } from '@repo/logger';
 import { registerWithConsul } from './consul';
 
 const start = async () => {
-  await connectDB();
+  const port = Number(process.env.AUTH_PORT) || 3001;
+  const host = process.env.HOST_URL || '0.0.0.0';
 
   const app = createServer();
 
-  app.listen(3001, '0.0.0.0', () => {
-    log(`Auth service listening on the port ${3001}`);
-    registerWithConsul({ serviceName: 'auth', port: 3001 });
+  await connectDB();
+
+  app.listen(port, host, () => {
+    log(`Auth service listening on the port ${port}`);
+    registerWithConsul({ serviceName: 'auth', port: port });
   });
 };
 

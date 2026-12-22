@@ -36,7 +36,7 @@ router.post(
         id: user.id,
         email: user.email
       },
-      "SECRET"
+      process.env.JWT_SECRET || "SECRET"
     );
 
     req.session = {

@@ -26,7 +26,7 @@ export const currentUser = (
   try {
     const payload = jwt.verify(
       req.session.jwt,
-      "SECRET"
+      process.env.JWT_SECRET || "SECRET"
     ) as UserPayload;
     req.currentUser = payload;
   } catch (err) {}

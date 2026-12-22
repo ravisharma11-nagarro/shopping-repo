@@ -2,19 +2,18 @@ import { log, warn } from '@repo/logger';
 import crypto from 'crypto';
 
 interface ConsulRegisterOptions {
-  serviceName: string; // 'auth' | 'products' | 'cart'
-  port: number | string;        // 3001 | 3002 | 3003
-  consulUrl?: string;  // Default: http://localhost:8500
-  serviceHost?: string; // Address returned to gateway (Default: 127.0.0.1)
-  healthHost?: string;  // Address Consul uses to poll /health
+  serviceName: string; 
+  port: number | string;
+  consulUrl?: string;
+  serviceHost?: string;
+  healthHost?: string;
 }
 
 export async function registerWithConsul({
   serviceName,
-  port = 3003,
+  port,
   consulUrl = process.env.CONSUL_URL || 'http://localhost:8500',
   serviceHost = process.env.SERVICE_HOST || '127.0.0.1',
-  // Use 'host.docker.internal' if Consul runs in Docker and your Node app runs on Windows
   healthHost = process.env.CONSUL_HEALTH_HOST || 'host.docker.internal',
 }: ConsulRegisterOptions): Promise<void> {
   const serviceId = `${serviceName}-${port}-${crypto.randomUUID().slice(0, 8)}`;
@@ -43,7 +42,7 @@ export async function registerWithConsul({
       throw new Error(`Consul registration failed with status ${res.status}`);
     }
 
-    // log(`[Consul] Registered '${serviceName}' (${serviceId}) on port ${port}`);
+    log(`[Consul] Registered '${serviceName}' (${serviceId}) on port ${port}`);
   } catch (err) {
     warn(`[Consul] Could not register '${serviceName}': ${(err as Error).message}`);
     return;
@@ -56,7 +55,6 @@ export async function registerWithConsul({
       });
       log(`[Consul] Deregistered '${serviceId}'`);
     } catch {
-      // Ignore errors during shutdown
     } finally {
       process.exit(0);
     }

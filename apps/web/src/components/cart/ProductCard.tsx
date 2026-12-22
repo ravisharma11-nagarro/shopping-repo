@@ -41,7 +41,8 @@ export default function ProductCard({
         </p>
 
         {isLoggedIn ? (
-          <form action={addToCart.bind(null, product?.id)}>
+          <form action={addToCart}>
+            <input type="hidden" name="productId" value={product?.id ?? ''} />
             <button
               type="submit"
               disabled={product.quantity <= 0}

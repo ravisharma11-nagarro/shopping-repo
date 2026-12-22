@@ -1,21 +1,18 @@
-import mongoose from 'mongoose';
 import { connectDB } from './db/connect';
 
 import { app } from './app';
-import { registerWithConsul } from './consul';
 import { log } from '@repo/logger';
+import { registerWithConsul } from './consul';
 
 const start = async () => {
-  // const {JWT_KEY: jwtToken = "SECRET"} = process.env || {}
-  // if (!jwtToken) {
-  //   throw new Error('JWT_KEY must be defined');
-  // }
+  const port = Number(process.env.CART_PORT) || 3003;
+  const host = process.env.HOST_URL || '0.0.0.0';
 
   connectDB();
 
-  app.listen(3003,  '0.0.0.0', () => {
-    log('Listening on port 3003!!!!!!!!');
-    registerWithConsul({ serviceName: 'carts', port: 3003 });
+  app.listen(port,  host, () => {
+    log(`Carts Service Listening on port ${port}!!!!!!!!`);
+    registerWithConsul({ serviceName: 'carts', port: port });
   });
 };
 

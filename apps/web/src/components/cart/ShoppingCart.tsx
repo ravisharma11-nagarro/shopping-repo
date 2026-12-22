@@ -1,9 +1,9 @@
 
-import CartItem from "./CartItem";
+import CartItem, { CartItemData } from "./CartItem";
 import type { Product } from "./ProductCard";
 
 export interface CartEntry {
-  product: Product;
+  product: CartItemData;
   quantity: number;
 }
 
@@ -39,7 +39,7 @@ export default function ShoppingCart({
           <div className="mt-4">
             {items.map((item) => (
               <CartItem
-                key={item.product.id}
+                key={item.product.cartItemId}
                 product={item.product}
                 cartQuantity={item.quantity}
               />

@@ -30,7 +30,6 @@ const cartItemSchema = new Schema<ICartItem>(
   }
 );
 
-// A product can appear only once in a particular cart.
 cartItemSchema.index(
   { cartId: 1, productId: 1 },
   { unique: true }
